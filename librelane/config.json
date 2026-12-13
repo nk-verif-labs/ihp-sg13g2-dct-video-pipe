@@ -1,0 +1,15 @@
+{
+  "DESIGN_NAME": "dct_video_pipe_top",
+  "VERILOG_FILES": ["dir::../src/dct_video_pipe_top.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "FP_CORE_UTIL": 45,
+  "PL_TARGET_DENSITY_PCT": 55,
+  "SYNTH_STRATEGY": "DELAY 4",
+  "MAX_FANOUT_CONSTRAINT": 16,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 0.25,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.25,
+  "RUN_LINTER": true
+}
