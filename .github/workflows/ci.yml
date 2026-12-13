@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: fossi-foundation/librelane-action@v0.1
         with:
+          branch: main
           arguments: --pdk ihp-sg13g2 librelane/config.json
       - uses: actions/upload-artifact@v4
         with:
