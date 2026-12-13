@@ -1,7 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1797185424" />
-    <testcase name="test_dc_and_zigzag_basis" classname="test_dct_video_pipe" file="/home/niranjankumarkatragadda/ihp-sg13g2-dct-video-pipe/tb/test_dct_video_pipe.py" lineno="42" time="0.0018105506896972656" sim_time_ns="160.001" ratio_time="88371.45566289176" />
-    <testcase name="test_randomized_4x4_blocks_with_backpressure" classname="test_dct_video_pipe" file="/home/niranjankumarkatragadda/ihp-sg13g2-dct-video-pipe/tb/test_dct_video_pipe.py" lineno="49" time="0.038735389709472656" sim_time_ns="5380.001" ratio_time="138891.10295137504" />
-  </testsuite>
-</testsuites>
