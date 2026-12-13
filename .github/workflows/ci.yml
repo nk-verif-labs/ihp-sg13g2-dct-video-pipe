@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  cocotb:
+    name: Cocotb Dual-Sim (${{ matrix.sim }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        sim: [icarus, verilator]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update && sudo apt-get install -y iverilog verilator python3-pip
+          python3 -m pip install --break-system-packages cocotb==1.9.2 pytest
+      - run: make -C tb SIM=${{ matrix.sim }} && ! grep -i "failure" tb/results.xml
+  librelane:
+    name: LibreLane IHP SG13G2 RTL-to-GDSII
+    runs-on: ubuntu-24.04
+    needs: cocotb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fossi-foundation/librelane-action@v0.1
+        with:
+          arguments: --pdk ihp-sg13g2 librelane/config.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sg13g2-dct-gdsii
+          path: librelane/runs/*/final/
